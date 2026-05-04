@@ -1,0 +1,528 @@
+rm /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo/*.txt
+rm /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo/*.txt
+rm /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo/h.txt
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && npx create-next-app@latest . --typescript --tailwind --eslint --app --no-src-dir --import-alias="@/*" --use-npm 2>&1
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && npx create-next-app@14 . --typescript --tailwind --eslint --app --no-src-dir --import-alias="@/*" --use-npm 2>&1
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && mkdir -p _temp_init && cd _temp_init && npx create-next-app@14 hf-atlas-demo --typescript --tailwind --eslint --app --no-src-dir --import-alias="@/*" --use-npm 2>&1
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && cp -r _temp_init/hf-atlas-demo/* . && cp _temp_init/hf-atlas-demo/.eslintrc.json . 2>/dev/null; cp _temp_init/hf-atlas-demo/.gitignore . 2>/dev/null; rm -rf _temp_init && ls -la
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && npm install --save-dev jest @testing-library/react @testing-library/jest-dom @testing-library/user-event ts-jest jest-environment-jsdom @types/jest 2>&1
+mkdir -p /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo/app/api/process && mkdir -p /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo/lib/server
+mkdir -p /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo/tests/unit /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo/tests/components /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo/tests/integration
+ls /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo/app/fonts/
+rm -rf /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo/app/fonts
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && npx next lint 2>&1
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && rm -rf node_modules package-lock.json && npm install 2>&1
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && npx next lint 2>&1
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && npx tsc --noEmit 2>&1
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && npx jest 2>&1
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && npm install --save-dev ts-node 2>&1
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && npx jest 2>&1
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && cat jest.config.ts
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && sed -i '' 's/setupFiles: \["<rootDir>\/tests\/setup.ts"\]/setupFilesAfterFramework: ["<rootDir>\/tests\/setup.ts"]/' jest.config.ts
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && npx jest 2>&1
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && cat > jest.config.ts << 'EOF'
+import type { Config } from "jest";
+import nextJest from "next/jest";
+
+const createJestConfig = nextJest({ dir: "./" });
+
+const config: Config = {
+  testEnvironment: "jest-environment-jsdom",
+  moduleNameMapper: {
+    "^@/(.*)$": "<rootDir>/$1",
+  },
+  testMatch: ["<rootDir>/tests/**/*.test.{ts,tsx}"],
+};
+
+export default createJestConfig(config);
+EOF
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && npx jest 2>&1
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && cat > jest.config.js << 'JSEOF'
+const nextJest = require("next/jest");
+
+const createJestConfig = nextJest({ dir: "./" });
+
+/** @type {import('jest').Config} */
+const config = {
+  testEnvironment: "jest-environment-jsdom",
+  setupFilesAfterFramework: ["<rootDir>/tests/setup.ts"],
+  moduleNameMapper: {
+    "^@/(.*)$": "<rootDir>/$1",
+  },
+  testMatch: ["<rootDir>/tests/**/*.test.{ts,tsx}"],
+};
+
+module.exports = createJestConfig(config);
+JSEOF
+rm jest.config.ts
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && npx jest --clearCache 2>&1 && npx jest 2>&1
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && cat > jest.config.js << 'JSEOF'
+const nextJest = require("next/jest");
+
+const createJestConfig = nextJest({ dir: "./" });
+
+/** @type {import('jest').Config} */
+const config = {
+  testEnvironment: "jest-environment-jsdom",
+  setupFilesAfterSetup: ["<rootDir>/tests/setup.ts"],
+  moduleNameMapper: {
+    "^@/(.*)$": "<rootDir>/$1",
+  },
+  testMatch: ["<rootDir>/tests/**/*.test.{ts,tsx}"],
+};
+
+module.exports = createJestConfig(config);
+JSEOF
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && npx jest --clearCache 2>&1 && npx jest tests/unit/remoteApi.test.ts 2>&1
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && node -e "const j = require('jest-config'); console.log(Object.keys(j.defaults).filter(k => k.toLowerCase().includes('setup')))"
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && cat > jest.config.js << 'JSEOF'
+const nextJest = require("next/jest");
+
+const createJestConfig = nextJest({ dir: "./" });
+
+/** @type {import('jest').Config} */
+const config = {
+  testEnvironment: "jest-environment-jsdom",
+  setupFilesAfterEnv: ["<rootDir>/tests/setup.ts"],
+  moduleNameMapper: {
+    "^@/(.*)$": "<rootDir>/$1",
+  },
+  testMatch: ["<rootDir>/tests/**/*.test.{ts,tsx}"],
+};
+
+module.exports = createJestConfig(config);
+JSEOF
+cat > /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo/tests/integration/process-route.test.ts << 'EOF'
+import { POST } from "@/app/api/process/route";
+
+jest.mock("@/lib/server/remoteApi", () => ({
+  callRemoteApi: jest
+    .fn()
+    .mockResolvedValue({ userId: 1, id: 1, title: "mock", body: "data" }),
+}));
+
+function createMockRequest(file?: Blob) {
+  const formData = new FormData();
+  if (file) {
+    formData.append("file", file, "test.pdf");
+  }
+
+  return {
+    method: "POST",
+    body: formData,
+    headers: new Headers(),
+  } as unknown as Parameters<typeof POST>[0];
+}
+
+describe("POST /api/process", () => {
+  it("returns 400 when no file is provided", async () => {
+    const req = createMockRequest();
+    const res = await POST(req);
+    expect(res.status).toBe(400);
+    const body = await res.json();
+    expect(body.error).toBe("No file provided");
+  });
+
+  it("returns 400 for non-PDF files", async () => {
+    const file = new Blob(["text"], { type: "text/plain" });
+    const req = createMockRequest(file);
+    const res = await POST(req);
+    expect(res.status).toBe(400);
+    const body = await res.json();
+    expect(body.error).toBe("Only PDF files are accepted");
+  });
+
+  it("returns JSON response for valid PDF", async () => {
+    const file = new Blob(["%PDF-1.4"], { type: "application/pdf" });
+    const req = createMockRequest(file);
+    const res = await POST(req);
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body).toEqual({ userId: 1, id: 1, title: "mock", body: "data" });
+  });
+});
+EOF
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && npx jest 2>&1
+cat > /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo/tests/integration/process-route.test.ts << 'EOF'
+/**
+ * @jest-environment node
+ */
+import { POST } from "@/app/api/process/route";
+
+jest.mock("@/lib/server/remoteApi", () => ({
+  callRemoteApi: jest
+    .fn()
+    .mockResolvedValue({ userId: 1, id: 1, title: "mock", body: "data" }),
+}));
+
+function createMockRequest(file?: Blob) {
+  const formData = new FormData();
+  if (file) {
+    formData.append("file", file, "test.pdf");
+  }
+
+  return new Request("http://localhost:3000/api/process", {
+    method: "POST",
+    body: formData,
+  });
+}
+
+describe("POST /api/process", () => {
+  it("returns 400 when no file is provided", async () => {
+    const req = createMockRequest();
+    const res = await POST(req as Parameters<typeof POST>[0]);
+    expect(res.status).toBe(400);
+    const body = await res.json();
+    expect(body.error).toBe("No file provided");
+  });
+
+  it("returns 400 for non-PDF files", async () => {
+    const file = new Blob(["text"], { type: "text/plain" });
+    const req = createMockRequest(file);
+    const res = await POST(req as Parameters<typeof POST>[0]);
+    expect(res.status).toBe(400);
+    const body = await res.json();
+    expect(body.error).toBe("Only PDF files are accepted");
+  });
+
+  it("returns JSON response for valid PDF", async () => {
+    const file = new Blob(["%PDF-1.4"], { type: "application/pdf" });
+    const req = createMockRequest(file);
+    const res = await POST(req as Parameters<typeof POST>[0]);
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body).toEqual({ userId: 1, id: 1, title: "mock", body: "data" });
+  });
+});
+EOF
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && npx jest 2>&1
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && npx next build 2>&1
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && npx next lint 2>&1 && npx tsc --noEmit 2>&1
+npm --prefix "/Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo" install @azure-rest/ai-document-intelligence @azure/storage-blob react-pdf pdfjs-dist
+npm --prefix "/Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo" run lint
+npm --prefix "/Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo" run typecheck
+npm --prefix "/Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo" run typecheck
+npm --prefix "/Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo" run test
+npm --prefix "/Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo" run test
+npm --prefix "/Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo" run build
+npm --prefix "/Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo" run lint && npm --prefix "/Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo" run typecheck && npm --prefix "/Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo" run test && npm --prefix "/Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo" run build
+python3 -c "
+import json, sys
+with open('/Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo/atlas-result.json') as f:
+    data = json.load(f)
+
+print('=== TOP-LEVEL KEYS ===')
+for k in data.keys():
+    v = data[k]
+    if isinstance(v, list):
+        print(f'  {k}: list of {len(v)} items')
+    elif isinstance(v, str):
+        print(f'  {k}: string ({len(v)} chars)')
+    else:
+        print(f'  {k}: {type(v).__name__}')
+
+print()
+print('=== PAGES ===')
+for p in data.get('pages', []):
+    print(f'  Page {p.get(\"pageNumber\")}: {p.get(\"width\")}x{p.get(\"height\")} {p.get(\"unit\")}')
+    for k2 in p.keys():
+        v2 = p[k2]
+        if isinstance(v2, list):
+            print(f'    {k2}: {len(v2)} items')
+        else:
+            print(f'    {k2}: {type(v2).__name__}')
+
+print()
+print('=== TABLES ===')
+for i, t in enumerate(data.get('tables', [])):
+    print(f'  Table {i}: {t.get(\"rowCount\")} rows x {t.get(\"columnCount\")} cols, {len(t.get(\"cells\",[]))} cells')
+    print(f'    boundingRegions: {t.get(\"boundingRegions\")}')
+
+print()
+print('=== FIGURES ===')
+figs = data.get('figures', [])
+print(f'  {len(figs)} figures')
+for i, fig in enumerate(figs):
+    print(f'  Figure {i}: {fig.get(\"content\",\"\")[:100]}')
+
+print()
+print('=== SELECTIONS ===')
+sels = data.get('selectionMarks', [])
+print(f'  {len(sels)} selection marks')
+
+print()
+print('=== LANGUAGES ===')
+langs = data.get('languages', [])
+print(f'  {len(langs)} language entries')
+for l in langs:
+    print(f'  {l.get(\"locale\")} confidence={l.get(\"confidence\")}')
+
+print()
+print('=== STYLES ===')
+styles = data.get('styles', [])
+print(f'  {len(styles)} styles')
+for s in styles:
+    print(f'  {s}')
+
+print()
+print('=== PARAGRAPHS ===')
+paras = data.get('paragraphs', [])
+print(f'  {len(paras)} paragraphs')
+for i, p in enumerate(paras[:15]):
+    role = p.get('pageSpan', p.get('boundingRegions', []))
+    content_preview = p.get('content','')[:80]
+    print(f'  Para {i}: \"{content_preview}\"')
+
+print()
+print('=== RUBELLA OCCURRENCES ===')
+# Count in content string
+content = data.get('content','')
+rubella_in_content = content.count('Rubella')
+print(f'  Rubella appears {rubella_in_content} times in content string')
+
+# Count in words
+rubella_words = 0
+for p in data.get('pages', []):
+    for w in p.get('words', []):
+        if 'Rubella' in w.get('content',''):
+            rubella_words += 1
+print(f'  Rubella appears {rubella_words} times in pages[].words')
+
+# Count in lines
+rubella_lines = 0
+for p in data.get('pages', []):
+    for l in p.get('lines', []):
+        if 'Rubella' in l.get('content',''):
+            rubella_lines += 1
+print(f'  Rubella appears {rubella_lines} times in pages[].lines')
+
+# Count in table cells
+rubella_cells = 0
+for t in data.get('tables', []):
+    for c in t.get('cells', []):
+        if 'Rubella' in c.get('content',''):
+            rubella_cells += 1
+print(f'  Rubella appears {rubella_cells} times in tables[].cells')
+
+# Count in paragraphs
+rubella_paras = 0
+for p in data.get('paragraphs', []):
+    if 'Rubella' in p.get('content',''):
+        rubella_paras += 1
+print(f'  Rubella appears {rubella_paras} times in paragraphs')
+
+print()
+print('=== TABLE DETAIL - Cells containing Rubella ===')
+for ti, t in enumerate(data.get('tables', [])):
+    for ci, c in enumerate(t.get('cells', [])):
+        if 'Rubella' in c.get('content',''):
+            print(f'  Table {ti}, Cell {ci}: row={c.get(\"rowIndex\")} col={c.get(\"columnIndex\")} content=\"{c.get(\"content\")}\"')
+"
+
+python3 -c "
+import json
+with open('/Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo/atlas-result.json') as f:
+    data = json.load(f)
+
+# Deeper look at the large table (Table 1)
+t = data['tables'][1]
+print('=== TABLE 1 (26 rows x 9 cols) ===')
+print(f'Column count: {t[\"columnCount\"]}')
+print(f'Row count: {t[\"rowCount\"]}')
+print()
+
+# Print header row
+print('--- Header row (row 0) ---')
+for c in t['cells']:
+    if c['rowIndex'] == 0:
+        print(f'  Col {c[\"columnIndex\"]}: \"{c[\"content\"]}\"')
+
+print()
+# Print a few data rows to understand the structure
+for row_idx in range(1, min(8, t['rowCount'])):
+    print(f'--- Row {row_idx} ---')
+    for c in t['cells']:
+        if c['rowIndex'] == row_idx:
+            print(f'  Col {c[\"columnIndex\"]}: \"{c[\"content\"]}\"')
+    print()
+
+# Now show the Rubella row
+print('--- Row containing Rubella ---')
+rubella_cells = [c for c in t['cells'] if 'Rubella' in c.get('content','')]
+if rubella_cells:
+    rubella_row = rubella_cells[0]['rowIndex']
+    for c in t['cells']:
+        if c['rowIndex'] == rubella_row:
+            print(f'  Col {c[\"columnIndex\"]}: \"{c[\"content\"]}\"')
+
+print()
+# Count how many cells contain :selected: or :unselected:
+selected_count = sum(1 for c in t['cells'] if ':selected:' in c.get('content',''))
+unselected_count = sum(1 for c in t['cells'] if ':unselected:' in c.get('content',''))
+print(f'Selected cells: {selected_count}')
+print(f'Unselected cells: {unselected_count}')
+
+print()
+# Show the sections structure
+print('=== SECTIONS ===')
+for i, s in enumerate(data.get('sections', [])):
+    print(f'Section {i}:')
+    for k, v in s.items():
+        if isinstance(v, list):
+            print(f'  {k}: {len(v)} items')
+        else:
+            print(f'  {k}: {v}')
+
+# Count all unique word contents to find repeated words
+from collections import Counter
+word_contents = []
+for p in data['pages']:
+    for w in p['words']:
+        word_contents.append(w['content'])
+repeats = {k: v for k, v in Counter(word_contents).items() if v > 1}
+print()
+print('=== REPEATED WORDS (appearing > 1 time) ===')
+for word, count in sorted(repeats.items(), key=lambda x: -x[1])[:30]:
+    print(f'  \"{word}\": {count} times')
+"
+
+python3 -c "
+import json
+with open('/Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo/atlas-result.json') as f:
+    data = json.load(f)
+
+# Look at Table 0 (5x2) and Table 2 (2x2) in detail
+print('=== TABLE 0 (5 rows x 2 cols) ===')
+t0 = data['tables'][0]
+for ri in range(t0['rowCount']):
+    row_cells = [c for c in t0['cells'] if c['rowIndex'] == ri]
+    for c in row_cells:
+        print(f'  Row {ri} Col {c[\"columnIndex\"]}: \"{c[\"content\"]}\"')
+
+print()
+print('=== TABLE 2 (2 rows x 2 cols) ===')
+t2 = data['tables'][2]
+for ri in range(t2['rowCount']):
+    row_cells = [c for c in t2['cells'] if c['rowIndex'] == ri]
+    for c in row_cells:
+        print(f'  Row {ri} Col {c[\"columnIndex\"]}: \"{c[\"content\"]}\"')
+
+print()
+# Show all paragraphs in groups
+print('=== ALL 157 PARAGRAPHS (grouped by content role) ===')
+for i, p in enumerate(data['paragraphs']):
+    role = p.get('role', 'no-role')
+    content = p.get('content','')[:120]
+    spans = p.get('spans', [])
+    span_info = ''
+    if spans:
+        span_info = f' [offset={spans[0].get(\"offset\")}, len={spans[0].get(\"length\")}]'
+    print(f'  P{i:03d} ({role}): \"{content}\"{span_info}')
+
+print()
+# Show selection marks
+print('=== SELECTION MARKS (first 20) ===')
+page = data['pages'][0]
+for i, sm in enumerate(page.get('selectionMarks', [])[:20]):
+    print(f'  SM{i}: state={sm.get(\"state\")} conf={sm.get(\"confidence\"):.2f}')
+
+print()
+# Show lines
+print('=== LINES (first 20) ===')
+for i, ln in enumerate(page.get('lines', [])[:20]):
+    print(f'  L{i:03d}: \"{ln.get(\"content\",\"\")[:100]}\"')
+
+print()
+# Show section detail
+print('=== SECTION 0 SPANS ===')
+sec = data['sections'][0]
+for i, sp in enumerate(sec.get('spans', [])):
+    print(f'  Span {i}: offset={sp.get(\"offset\")} length={sp.get(\"length\")}')
+print(f'  Elements count: {len(sec.get(\"elements\", []))}')
+print('  First 10 elements:')
+for i, el in enumerate(sec.get('elements', [])[:10]):
+    print(f'    {el}')
+"
+
+python3 -c "
+import json
+with open('/Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo/atlas-result.json') as f:
+    data = json.load(f)
+
+# Understand why 'Hepatitis' appears 6 times in words
+# Find each occurrence with its line context
+print('=== HEPATITIS OCCURRENCES IN WORDS ===')
+for p in data['pages']:
+    for w in p['words']:
+        if 'Hepatitis' in w.get('content',''):
+            print(f'  content=\"{w[\"content\"]}\" span_offset={w[\"span\"][\"offset\"]} span_len={w[\"span\"][\"length\"]}')
+
+print()
+# Now show the same in content string context
+content = data['content']
+import re
+for m in re.finditer('Hepatitis', content):
+    start = max(0, m.start()-30)
+    end = min(len(content), m.end()+30)
+    snippet = content[start:end].replace(chr(10), ' ')
+    print(f'  offset={m.start()}: ...{snippet}...')
+
+print()
+print('=== RUBELLA in content string context ===')
+for m in re.finditer('Rubella', content):
+    start = max(0, m.start()-40)
+    end = min(len(content), m.end()+40)
+    snippet = content[start:end].replace(chr(10), ' ')
+    print(f'  offset={m.start()}: ...{snippet}...')
+
+print()
+# Now the key question: why do words/paragraphs/table-cells repeat the same text?
+# Answer: The JSON has MULTIPLE overlapping representations of the same physical text.
+# Let's demonstrate with Rubella:
+print('=== WHY RUBELLA APPEARS MULTIPLE TIMES ===')
+print('The same physical text \"Rubella\" on the page appears in these different structures:')
+print()
+
+# 1. In content string
+print('1. content string: appears once as part of the full extracted text')
+print(f'   Found at offset {content.index(\"Rubella\")}')
+print()
+
+# 2. In pages[].words
+print('2. pages[].words: each visual word instance on the page')
+rubella_words = [(i, w) for i, w in enumerate(data['pages'][0]['words']) if 'Rubella' in w['content']]
+for i, w in rubella_words:
+    print(f'   Word {i}: content=\"{w[\"content\"]}\" polygon={w[\"polygon\"]}')
+print()
+
+# 3. In pages[].lines
+rubella_lines = [(i, l) for i, l in enumerate(data['pages'][0]['lines']) if 'Rubella' in l['content']]
+for i, l in rubella_lines:
+    print(f'   Line {i}: content=\"{l[\"content\"]}\"')
+print()
+
+# 4. In paragraphs
+rubella_paras = [(i, p) for i, p in enumerate(data['paragraphs']) if 'Rubella' in p['content']]
+for i, p in rubella_paras:
+    print(f'   Paragraph {i}: content=\"{p[\"content\"]}\"')
+print()
+
+# 5. In table cells
+for ti, t in enumerate(data['tables']):
+    for ci, c in enumerate(t['cells']):
+        if 'Rubella' in c['content']:
+            print(f'   Table {ti} Cell {ci}: row={c[\"rowIndex\"]} col={c[\"columnIndex\"]} content=\"{c[\"content\"]}\"')
+print()
+
+print('CONCLUSION: Rubella appears 1 time on the physical page, but is represented')
+print('in 5 different JSON structures (content, words, lines, paragraphs, table cells).')
+print('This is NOT duplication -- each section serves a different purpose.')
+"
+
+mkdir -p /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo/adhoc-analysis
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && npm run lint 2>&1
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && npm run typecheck 2>&1
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && npm run test 2>&1
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && npm run build 2>&1
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && npm run build 2>&1
+cd /Users/saurabh/Documents/HealthFutures/Atlas/repos/HF-Atlas-demo && npm run lint 2>&1 && npm run typecheck 2>&1 && npm run test 2>&1

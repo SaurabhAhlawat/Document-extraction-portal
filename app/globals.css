@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #e8f5ec;
+  --foreground: #0d3518;
+  --accent: #c3e6cb;
+  --surface: #f4fbf6;
+  --border: #1e7e34;
+  --muted: #3d9b58;
+  --crt-glow: rgba(63, 191, 133, 0.12);
+}
+
+html {
+  height: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  height: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  color: var(--foreground);
+  background: var(--background);
+  font-family:
+    "Courier New", Courier, ui-monospace, SFMono-Regular, monospace;
+  letter-spacing: 0.02em;
+}
+
+.scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 1px,
+    rgba(13, 53, 24, 0.04) 1px,
+    rgba(13, 53, 24, 0.04) 2px
+  );
+}
+
+.retro-crt-panel {
+  box-shadow:
+    inset 0 0 80px var(--crt-glow),
+    4px 4px 0 0 rgba(13, 53, 24, 0.35);
+}
+
+.retro-toolbar {
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    transparent 40%
+  );
+}
