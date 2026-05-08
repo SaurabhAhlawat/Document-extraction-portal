@@ -1,9 +1,5 @@
 "use client";
 
-import { useState } from "react";
-
-type ToolbarTab = "query" | "options";
-
 interface AnalysisToolbarProps {
   onRunBase: () => void;
   onRunBest: () => void;
@@ -19,8 +15,6 @@ export default function AnalysisToolbar({
   loadingBase,
   loadingBest,
 }: AnalysisToolbarProps) {
-  const [activeTab, setActiveTab] = useState<ToolbarTab>("query");
-
   return (
     <div className="retro-toolbar flex flex-wrap items-center gap-2 rounded-sm border-4 border-retro-green-800 bg-retro-green-100 p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),4px_4px_0_0_rgba(13,53,24,0.35)]">
       <button

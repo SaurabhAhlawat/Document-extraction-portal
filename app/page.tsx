@@ -21,6 +21,9 @@ const MIN_LEFT_PCT = 22;
 const MAX_LEFT_PCT = 82;
 
 export default function Home() {
+  // Placeholder state for KAN-5 Document Queue Component
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const [queueList, setQueueList] = useState<File[]>([]);
   const [file, setFile] = useState<File | null>(null);
   const [loadingApproach, setLoadingApproach] = useState<Approach | null>(null);
   const [result, setResult] = useState<unknown | null>(null);
@@ -44,9 +47,7 @@ export default function Home() {
       const rect = splitContainerRef.current.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const pct = (x / rect.width) * 100;
-      setLeftPanelPercent(
-        Math.min(MAX_LEFT_PCT, Math.max(MIN_LEFT_PCT, pct)),
-      );
+      setLeftPanelPercent(Math.min(MAX_LEFT_PCT, Math.max(MIN_LEFT_PCT, pct)));
     };
     const onUp = () => {
       if (!draggingRef.current) return;
@@ -69,78 +70,103 @@ export default function Home() {
     document.body.style.userSelect = "none";
   }, []);
 
-  const handleProcess = useCallback(async (approach: Approach) => {
-    if (!file) return;
+  const handleProcess = useCallback(
+    async (approach: Approach) => {
+      if (!file) return;
 
-    setLoadingApproach(approach);
-    setError(null);
-    setResult(null);
+      setLoadingApproach(approach);
+      setError(null);
+      setResult(null);
 
-    try {
-      const formData = new FormData();
-      formData.append("file", file);
-      formData.append("approach", approach);
+      try {
+        const formData = new FormData();
+        formData.append("file", file);
+        formData.append("approach", approach);
 
-      const res = await fetch("/api/process", {
-        method: "POST",
-        body: formData,
-      });
+        const res = await fetch("/api/process", {
+          method: "POST",
+          body: formData,
+        });
 
-      if (!res.ok) {
-        const body = await res.json().catch(() => null);
-        throw new Error(body?.error ?? `Request failed (${res.status})`);
+        if (!res.ok) {
+          const body = await res.json().catch(() => null);
+          throw new Error(body?.error ?? `Request failed (${res.status})`);
+        }
+
+        const json = await res.json();
+        setResult(json);
+      } catch (err) {
+        setError(
+          err instanceof Error ? err.message : "An unknown error occurred",
+        );
+      } finally {
+        setLoadingApproach(null);
       }
-
-      const json = await res.json();
-      setResult(json);
-    } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "An unknown error occurred",
-      );
-    } finally {
-      setLoadingApproach(null);
-    }
-  }, [file]);
+    },
+    [file],
+  );
 
   return (
     <div className="flex min-h-[100dvh] w-full max-w-full flex-col md:h-[100dvh] md:max-h-[100dvh] md:overflow-hidden">
       <Header />
       <main className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-3 md:overflow-hidden md:px-6 md:py-4">
-        <div
-          ref={splitContainerRef}
-          className="flex min-h-0 w-full min-w-0 flex-1 flex-col gap-4 md:flex-row md:gap-0"
-        >
+        <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col gap-4 md:flex-row md:gap-0">
           <section
-            className="flex min-h-0 min-w-0 flex-col gap-3 md:min-w-[12rem] md:max-w-[min(82%,100%)] md:flex-none"
-            style={
-              isWideLayout ? { width: `${leftPanelPercent}%` } : undefined
-            }
+            data-testid="queue-panel"
+            className="flex min-h-0 min-w-0 flex-col gap-3 md:w-64 md:shrink-0 md:flex-none"
           >
-            <div className="shrink-0">
-              <AnalysisToolbar
-                onRunBase={() => handleProcess("base")}
-                onRunBest={() => handleProcess("best")}
-                runDisabled={!file}
-                loadingBase={loadingApproach === "base"}
-                loadingBest={loadingApproach === "best"}
-              />
+            <div className="retro-crt-panel flex min-h-0 flex-1 flex-col items-center justify-center rounded-sm border-4 border-retro-green-800 bg-retro-green-50 p-4">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-retro-green-600">
+                Queue
+              </p>
+              <p className="mt-2 font-mono text-xs text-retro-green-800">
+                {queueList.length === 0
+                  ? "No documents queued."
+                  : `${queueList.length} document(s) queued.`}
+              </p>
             </div>
-            <UploadPanel file={file} onFileSelect={setFile} />
           </section>
 
           <div
-            role="separator"
-            aria-orientation="vertical"
-            aria-label="Resize panels"
-            className="hidden shrink-0 cursor-col-resize md:mx-1 md:block md:w-2 md:self-stretch"
-            onMouseDown={handleResizeStart}
+            ref={splitContainerRef}
+            className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 md:flex-row md:gap-0"
           >
-            <div className="mx-auto h-full w-1 rounded-sm border border-retro-green-600 bg-retro-green-500 hover:bg-retro-green-400 active:bg-retro-green-600" />
-          </div>
+            <section
+              data-testid="viewer-panel"
+              className="flex min-h-0 min-w-0 flex-col gap-3 md:min-w-[12rem] md:max-w-[min(82%,100%)] md:flex-none"
+              style={
+                isWideLayout ? { width: `${leftPanelPercent}%` } : undefined
+              }
+            >
+              <div className="shrink-0">
+                <AnalysisToolbar
+                  onRunBase={() => handleProcess("base")}
+                  onRunBest={() => handleProcess("best")}
+                  runDisabled={!file}
+                  loadingBase={loadingApproach === "base"}
+                  loadingBest={loadingApproach === "best"}
+                />
+              </div>
+              <UploadPanel file={file} onFileSelect={setFile} />
+            </section>
 
-          <section className="flex min-h-0 min-w-0 flex-1 flex-col md:min-w-[12rem]">
-            <InspectorPanel data={result} error={error} />
-          </section>
+            <div
+              role="separator"
+              aria-orientation="vertical"
+              aria-label="Resize panels"
+              className="hidden shrink-0 cursor-col-resize md:mx-1 md:block md:w-2 md:self-stretch"
+              onMouseDown={handleResizeStart}
+            >
+              <div className="mx-auto h-full w-1 rounded-sm border border-retro-green-600 bg-retro-green-500 hover:bg-retro-green-400 active:bg-retro-green-600" />
+            </div>
+
+            <section
+              data-testid="results-panel"
+              className="flex min-h-0 min-w-0 flex-1 flex-col md:min-w-[12rem]"
+            >
+              <InspectorPanel data={result} error={error} />
+            </section>
+          </div>
         </div>
       </main>
     </div>
