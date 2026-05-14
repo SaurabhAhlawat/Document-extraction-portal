@@ -17,14 +17,21 @@ const UploadPanel = dynamic(() => import("@/components/UploadPanel"), {
 
 type Approach = "base" | "best";
 
+export interface FileState {
+  id: string;
+  file: File;
+  state: "idle" | "loading" | "error" | "success";
+  approach?: Approach | null;
+  result: unknown | null;
+  error?: string | null;
+}
+
 const MIN_LEFT_PCT = 22;
 const MAX_LEFT_PCT = 82;
 
 export default function Home() {
-  const [file, setFile] = useState<File | null>(null);
-  const [loadingApproach, setLoadingApproach] = useState<Approach | null>(null);
-  const [result, setResult] = useState<unknown | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [files, setFiles] = useState<FileState[]>([]);
+  const [activeFileId, setActiveFileId] = useState<string | null>(null);
   const [leftPanelPercent, setLeftPanelPercent] = useState(62);
   const [isWideLayout, setIsWideLayout] = useState(false);
   const splitContainerRef = useRef<HTMLDivElement>(null);
@@ -39,14 +46,30 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const autoFile = params.get("autoFile");
+    if (autoFile) {
+      fetch(autoFile)
+        .then((res) => res.blob())
+        .then((blob) => {
+          const f = new File([blob], "auto-upload.pdf", {
+            type: "application/pdf",
+          });
+          handleFileSelect(f);
+        })
+        .catch((e) => console.error("autoFile fetch failed", e));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
     const onMove = (e: MouseEvent) => {
       if (!draggingRef.current || !splitContainerRef.current) return;
       const rect = splitContainerRef.current.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const pct = (x / rect.width) * 100;
-      setLeftPanelPercent(
-        Math.min(MAX_LEFT_PCT, Math.max(MIN_LEFT_PCT, pct)),
-      );
+      setLeftPanelPercent(Math.min(MAX_LEFT_PCT, Math.max(MIN_LEFT_PCT, pct)));
     };
     const onUp = () => {
       if (!draggingRef.current) return;
@@ -69,38 +92,85 @@ export default function Home() {
     document.body.style.userSelect = "none";
   }, []);
 
-  const handleProcess = useCallback(async (approach: Approach) => {
-    if (!file) return;
+  const handleProcess = useCallback(
+    async (approach: Approach) => {
+      if (!activeFileId) return;
 
-    setLoadingApproach(approach);
-    setError(null);
-    setResult(null);
+      const currentFile = files.find((f) => f.id === activeFileId);
+      if (!currentFile) return;
 
-    try {
-      const formData = new FormData();
-      formData.append("file", file);
-      formData.append("approach", approach);
-
-      const res = await fetch("/api/process", {
-        method: "POST",
-        body: formData,
-      });
-
-      if (!res.ok) {
-        const body = await res.json().catch(() => null);
-        throw new Error(body?.error ?? `Request failed (${res.status})`);
-      }
-
-      const json = await res.json();
-      setResult(json);
-    } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "An unknown error occurred",
+      setFiles((prev) =>
+        prev.map((f) =>
+          f.id === activeFileId
+            ? {
+                ...f,
+                state: "loading" as const,
+                approach,
+                error: null,
+                result: null,
+              }
+            : f,
+        ),
       );
-    } finally {
-      setLoadingApproach(null);
+
+      try {
+        const formData = new FormData();
+        formData.append("file", currentFile.file);
+        formData.append("approach", approach);
+
+        const res = await fetch("/api/process", {
+          method: "POST",
+          body: formData,
+        });
+
+        if (!res.ok) {
+          const body = await res.json().catch(() => null);
+          throw new Error(body?.error ?? `Request failed (${res.status})`);
+        }
+
+        const json = await res.json();
+        setFiles((prev) =>
+          prev.map((f) =>
+            f.id === activeFileId
+              ? { ...f, state: "success" as const, result: json }
+              : f,
+          ),
+        );
+      } catch (err) {
+        setFiles((prev) =>
+          prev.map((f) =>
+            f.id === activeFileId
+              ? {
+                  ...f,
+                  state: "error" as const,
+                  error:
+                    err instanceof Error
+                      ? err.message
+                      : "An unknown error occurred",
+                }
+              : f,
+          ),
+        );
+      }
+    },
+    [activeFileId, files],
+  );
+
+  const activeFile = files.find((f) => f.id === activeFileId);
+
+  const handleFileSelect = useCallback((file: File | null) => {
+    if (file) {
+      const newFileState: FileState = {
+        id: crypto.randomUUID(),
+        file,
+        state: "idle",
+        result: null,
+        error: null,
+      };
+      setFiles((prev) => [...prev, newFileState]);
+      setActiveFileId(newFileState.id);
     }
-  }, [file]);
+  }, []);
 
   return (
     <div className="flex min-h-[100dvh] w-full max-w-full flex-col md:h-[100dvh] md:max-h-[100dvh] md:overflow-hidden">
@@ -112,20 +182,37 @@ export default function Home() {
         >
           <section
             className="flex min-h-0 min-w-0 flex-col gap-3 md:min-w-[12rem] md:max-w-[min(82%,100%)] md:flex-none"
-            style={
-              isWideLayout ? { width: `${leftPanelPercent}%` } : undefined
-            }
+            style={isWideLayout ? { width: `${leftPanelPercent}%` } : undefined}
           >
             <div className="shrink-0">
               <AnalysisToolbar
                 onRunBase={() => handleProcess("base")}
                 onRunBest={() => handleProcess("best")}
-                runDisabled={!file}
-                loadingBase={loadingApproach === "base"}
-                loadingBest={loadingApproach === "best"}
+                runDisabled={!activeFile}
+                loadingBase={
+                  activeFile?.state === "loading" &&
+                  activeFile?.approach === "base"
+                }
+                loadingBest={
+                  activeFile?.state === "loading" &&
+                  activeFile?.approach === "best"
+                }
               />
             </div>
-            <UploadPanel file={file} onFileSelect={setFile} />
+            <UploadPanel
+              file={activeFile?.file ?? null}
+              onFileSelect={handleFileSelect}
+            />
+            <input
+              id="auto-file-input"
+              type="file"
+              accept=".pdf"
+              className="hidden"
+              onChange={(e) => {
+                const f = e.target.files?.[0] ?? null;
+                if (f) handleFileSelect(f);
+              }}
+            />
           </section>
 
           <div
@@ -139,7 +226,10 @@ export default function Home() {
           </div>
 
           <section className="flex min-h-0 min-w-0 flex-1 flex-col md:min-w-[12rem]">
-            <InspectorPanel data={result} error={error} />
+            <InspectorPanel
+              data={activeFile?.result ?? null}
+              error={activeFile?.error ?? null}
+            />
           </section>
         </div>
       </main>

@@ -1,15 +1,12 @@
 "use client";
 
-import { useState } from "react";
-
-type ToolbarTab = "query" | "options";
-
 interface AnalysisToolbarProps {
   onRunBase: () => void;
   onRunBest: () => void;
   runDisabled: boolean;
   loadingBase: boolean;
   loadingBest: boolean;
+  disabled?: boolean;
 }
 
 export default function AnalysisToolbar({
@@ -18,14 +15,13 @@ export default function AnalysisToolbar({
   runDisabled,
   loadingBase,
   loadingBest,
+  disabled,
 }: AnalysisToolbarProps) {
-  const [activeTab, setActiveTab] = useState<ToolbarTab>("query");
-
   return (
     <div className="retro-toolbar flex flex-wrap items-center gap-2 rounded-sm border-4 border-retro-green-800 bg-retro-green-100 p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),4px_4px_0_0_rgba(13,53,24,0.35)]">
       <button
         type="button"
-        disabled={runDisabled || loadingBase || loadingBest}
+        disabled={disabled ?? (runDisabled || loadingBase || loadingBest)}
         onClick={onRunBase}
         className={`retro-btn rounded-sm px-3 py-2 font-mono text-xs font-bold uppercase tracking-widest transition-all ${
           loadingBase
@@ -39,7 +35,7 @@ export default function AnalysisToolbar({
       </button>
       <button
         type="button"
-        disabled={runDisabled || loadingBase || loadingBest}
+        disabled={disabled ?? (runDisabled || loadingBase || loadingBest)}
         onClick={onRunBest}
         className={`retro-btn rounded-sm px-3 py-2 font-mono text-xs font-bold uppercase tracking-widest transition-all ${
           loadingBest
